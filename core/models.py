@@ -47,7 +47,9 @@ class Meeting(models.Model):
         ordering = ['city', 'start_time']
 
     def __str__(self):
-        return f"{self.group_name} ({self.city} - {self.get_day_of_week_display()})"
+        if self.meeting_date:
+            return f"{self.group_name} ({self.city} - {self.meeting_date})"
+        return f"{self.group_name} ({self.city})"
 
 
 class Event(models.Model):

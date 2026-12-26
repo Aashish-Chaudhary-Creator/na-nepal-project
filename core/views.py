@@ -53,7 +53,6 @@ def meetings(request):
         'cities': cities,
         'selected_city': city,
         'selected_day': day,
-        'day_choices': Meeting.DAY_CHOICES,
     })
 
 

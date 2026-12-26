@@ -18,12 +18,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY', 'fallback-dev-key')
 
 # Defaults to True locally so runserver stays on HTTP; set DJANGO_DEBUG=False in production
-DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() == 'true'
+DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
-# Comma-separated in .env for production, e.g. DJANGO_ALLOWED_HOSTS=nanepal.org,www.nanepal.org
 ALLOWED_HOSTS = [
     h.strip()
-    for h in os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    for h in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
     if h.strip()
 ]
 

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}NA Meetings - {{ site.site_title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="fw-bold mb-2">NA Meetings</h1>
+  <p class="text-muted mb-4">Find recovery meetings across Nepal. Filter by city</p>
+
+  <form method="get" class="row g-3 bg-white p-3 rounded shadow-sm mb-4">
+    <div class="col-md-5">
+      <label class="form-label small fw-semibold">City</label>
+      <select name="city" class="form-select">
+        <option value="">All Cities</option>
+        {% for c in cities %}
+          <option value="{{ c }}" {% if c == selected_city %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button type="submit" class="btn btn-na w-100">Filter</button>
+    </div>
+  </form>
+
+  <div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-primary">
+        <tr>
+          <th>Group Name</th>
+          <th>City</th>
+          <th>Location</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Format</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in meetings %}
+          <tr>
+            <td class="fw-semibold">{{ m.group_name }}</td>
+            <td>{{ m.city }}</td>
+            <td>{{ m.area_or_location }}</td>
+            <td>{{ m.meeting_date|date:"M d, Y"|default:"Recurring" }}</td>
+            <td>{{ m.start_time|time:"g:i A" }}{% if m.end_time %} – {{ m.end_time|time:"g:i A" }}{% endif %}</td>
+            <td><span class="badge bg-secondary">{{ m.meeting_format }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-center py-4 text-muted">No meetings found. Add meetings from the admin dashboard.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

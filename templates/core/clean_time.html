@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Clean Time Calculator - {{ site.site_title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card border-0 shadow-sm mx-auto p-4" style="max-width: 520px;">
+    <h1 class="h3 fw-bold text-center mb-2">Clean Time Calculator</h1>
+    <p class="text-muted small text-center mb-4">Select your clean date to calculate your recovery milestone. Your date is never stored.</p>
+
+    <div class="mb-3">
+      <label for="cleanDate" class="form-label fw-semibold">Clean Date</label>
+      <input type="date" id="cleanDate" class="form-control form-control-lg">
+    </div>
+    <button type="button" onclick="calculateCleanTime()" class="btn btn-na btn-lg w-100">Calculate</button>
+
+    <div id="result" class="alert alert-primary mt-4 mb-0 text-center d-none"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function calculateCleanTime() {
+  const input = document.getElementById("cleanDate").value;
+  const output = document.getElementById("result");
+  output.classList.remove("d-none", "alert-danger", "alert-primary");
+
+  if (!input) {
+    output.classList.add("alert-danger");
+    output.textContent = "Please select your clean date.";
+    return;
+  }
+
+  const start = new Date(input + "T00:00:00");
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if (start > today) {
+    output.classList.add("alert-danger");
+    output.textContent = "Clean date cannot be in the future.";
+    return;
+  }
+
+  const totalDays = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+  let years = today.getFullYear() - start.getFullYear();
+  let months = today.getMonth() - start.getMonth();
+  let days = today.getDate() - start.getDate();
+
+  if (days < 0) {
+    months--;
+    const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+    days += prevMonth.getDate();
+  }
+  if (months < 0) { years--; months += 12; }
+
+  output.classList.add("alert-primary");
+  output.innerHTML = `
+    <div class="fs-3 fw-bold">${totalDays.toLocaleString()} Days</div>
+    <div>${years} year${years !== 1 ? 's' : ''}, ${months} month${months !== 1 ? 's' : ''}, ${days} day${days !== 1 ? 's' : ''}</div>
+  `;
+}
+</script>
+{% endblock %}

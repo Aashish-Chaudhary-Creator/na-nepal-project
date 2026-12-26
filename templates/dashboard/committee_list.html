@@ -1,0 +1,44 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Manage Committee - NA Nepal Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 fw-bold mb-0">Committee Members</h1>
+  <a href="{% url 'dashboard_committee_add' %}" class="btn btn-primary">+ Add Member</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Order</th>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Active</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for member in members %}
+          <tr>
+            <td>{{ member.display_order }}</td>
+            <td class="fw-semibold">{{ member.full_name }}</td>
+            <td>{{ member.role }}</td>
+            <td>{% if member.is_active %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
+            <td class="text-end text-nowrap">
+              <a href="{% url 'dashboard_committee_edit' member.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+              <form method="post" action="{% url 'dashboard_committee_delete' member.pk %}" class="d-inline" onsubmit="return confirm('Delete this member?');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center text-muted py-4">No committee members yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

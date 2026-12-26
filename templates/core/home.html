@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container text-center">
+    <h1 class="display-5 fw-bold mb-3">{{ site.hero_heading }}</h1>
+    <p class="lead mb-4 mx-auto" style="max-width: 680px;">{{ site.hero_subheading }}</p>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+      <a href="{% url 'meetings' %}" class="btn btn-light btn-lg fw-semibold">Find a Meeting</a>
+      <a href="{% url 'clean_time' %}" class="btn btn-outline-light btn-lg">Clean Time Calculator</a>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card h-100 border-0 shadow-sm p-4">
+        <h2 class="h4 fw-bold text-primary">About Us</h2>
+        <p class="mb-0">{{ site.about_us|linebreaksbr }}</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 border-0 shadow-sm p-4">
+        <h2 class="h4 fw-bold text-primary">Recovery</h2>
+        <p class="mb-0">{{ site.recovery_info|linebreaksbr }}</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 border-0 shadow-sm p-4">
+        <h2 class="h4 fw-bold text-primary">Our Vision</h2>
+        <p class="mb-0">{{ site.vision|linebreaksbr }}</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 border-0 shadow-sm p-4">
+        <h2 class="h4 fw-bold text-primary">Our Mission</h2>
+        <p class="mb-0">{{ site.mission|linebreaksbr }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if upcoming_events %}
+<section class="bg-white py-5 border-top">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="h3 fw-bold mb-0">Upcoming Events</h2>
+      <a href="{% url 'events' %}" class="btn btn-outline-primary btn-sm">View All</a>
+    </div>
+    <div class="row g-4">
+      {% for event in upcoming_events %}
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            {% if event.banner %}
+              <img src="{{ event.banner.url }}" class="card-img-top" style="height: 180px; object-fit: cover;" alt="{{ event.title }}">
+            {% endif %}
+            <div class="card-body">
+              <div class="text-primary small fw-semibold">{{ event.event_date }}</div>
+              <h3 class="h5 card-title mt-1">{{ event.title }}</h3>
+              <p class="text-muted small mb-0">{{ event.location }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

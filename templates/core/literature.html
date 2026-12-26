@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Literature & Resources - {{ site.site_title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="fw-bold mb-4">Literature &amp; Resources</h1>
+  <div class="row g-4">
+    {% for res in resources %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm p-4 d-flex flex-column">
+          <span class="badge bg-info text-dark align-self-start mb-2">{{ res.get_category_display }}</span>
+          <h2 class="h5 fw-bold">{{ res.title }}</h2>
+          {% if res.description %}
+            <p class="small text-muted">{{ res.description }}</p>
+          {% endif %}
+          <a href="{{ res.file.url }}" target="_blank" class="btn btn-na btn-sm mt-auto align-self-start">Download / View</a>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">No documents uploaded yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

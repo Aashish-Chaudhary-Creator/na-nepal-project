@@ -1,5 +1,14 @@
 from django.db import models
+from cloudinary_storage.storage import RawMediaCloudinaryStorage
 
+class LiteratureResource(models.Model):
+    ...
+    file = models.FileField(
+        upload_to='literature/',
+        storage=RawMediaCloudinaryStorage(),
+        blank=True,
+        null=True,
+    )
 
 class SiteContent(models.Model):
     """Stores homepage text, About Us, Vision, Mission, Recovery & Helpline info."""

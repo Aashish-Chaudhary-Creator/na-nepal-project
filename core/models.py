@@ -24,10 +24,6 @@ class SiteContent(models.Model):
 
 
 class Meeting(models.Model):
-    DAY_CHOICES = [
-        ('Sun', 'Sunday'), ('Mon', 'Monday'), ('Tue', 'Tuesday'),
-        ('Wed', 'Wednesday'), ('Thu', 'Thursday'), ('Fri', 'Friday'), ('Sat', 'Saturday'),
-    ]
     FORMAT_CHOICES = [
         ('Open', 'Open'),
         ('Closed', 'Closed'),

@@ -1,15 +1,6 @@
 from django.db import models
 from cloudinary_storage.storage import RawMediaCloudinaryStorage
 
-class LiteratureResource(models.Model):
-    ...
-    file = models.FileField(
-        upload_to='literature/',
-        storage=RawMediaCloudinaryStorage(),
-        blank=True,
-        null=True,
-    )
-
 class SiteContent(models.Model):
     """Stores homepage text, About Us, Vision, Mission, Recovery & Helpline info."""
     site_title = models.CharField(max_length=150, default="Narcotics Anonymous Nepal")
@@ -89,6 +80,9 @@ class CommitteeMember(models.Model):
         return f"{self.full_name} — {self.role}"
 
 
+from django.db import models
+from cloudinary_storage.storage import RawMediaCloudinaryStorage
+
 class LiteratureResource(models.Model):
     CATEGORY_CHOICES = [
         ('Pamphlet', 'Information Pamphlet'),
@@ -99,7 +93,12 @@ class LiteratureResource(models.Model):
     title = models.CharField(max_length=200)
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='Pamphlet')
     description = models.TextField(blank=True)
-    file = models.FileField(upload_to='literature/')
+    file = models.FileField(
+        upload_to='literature/',
+        storage=RawMediaCloudinaryStorage(),
+        blank=True,
+        null=True,
+    )
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

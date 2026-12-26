@@ -9,6 +9,7 @@ cloudinary==1.49.0
 dj-database-url==3.2.0
 Django==5.2.20
 django-cloudinary-storage==0.4.1
+django-jazzmin==4.4.0
 fastapi==0.168.4
 gunicorn==27.0.1
 h11==0.16.0

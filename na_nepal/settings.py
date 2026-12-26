@@ -30,6 +30,8 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
+    'django.contrib.admin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -122,14 +124,6 @@ STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-STORAGES = {
-    'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
-    },
-    'staticfiles': {
-        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
-    },
-}
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -180,5 +174,44 @@ STORAGES = {
     },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
+JAZZMIN_SETTINGS = {
+    "site_title": "NRSCNA Admin",
+    "site_header": "NRSCNA Nepal",
+    "site_brand": "NRSCNA Nepal",
+    "welcome_sign": "Welcome to NRSCNA Nepal Administration",
+    "copyright": "Narcotics Anonymous Nepal",
+    "search_model": ["core.Meeting", "core.Event", "core.CommitteeMember"],
+    "topmenu_links": [
+        {"name": "View Live Site", "url": "/", "new_window": True},
+    ],
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.Group": "fas fa-users",
+        "core.SiteContent": "fas fa-home",
+        "core.Meeting": "fas fa-calendar-check",
+        "core.Event": "fas fa-bullhorn",
+        "core.CommitteeMember": "fas fa-user-tie",
+        "core.LiteratureResource": "fas fa-file-pdf",
+        "core.ContactMessage": "fas fa-envelope",
+    },
+    "show_ui_builder": False,
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "navbar": "navbar-dark bg-primary",
+    "sidebar": "sidebar-dark-primary",
+    "theme": "flatly",
+    "accent": "accent-primary",
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-outline-secondary",
+        "info": "btn-info",
+        "warning": "btn-warning",
+        "danger": "btn-danger",
+        "success": "btn-success",
     },
 }
